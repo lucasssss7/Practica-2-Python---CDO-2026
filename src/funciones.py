@@ -32,5 +32,37 @@ def simular_competencia(rounds):
         ganador = max(puntajes_rondas, key=puntajes_rondas.get)  # type: ignore
         jugadores[ganador]['rondas_ganadas'] += 1
         print(f'Ganador: {ganador} ({puntajes_rondas[ganador]} puntos.)')
+    
+        #aca mostramos la tabla parcial
+        print('Tabla Parcial: ')
+        for nombre, datos in jugadores.items():
+            print(nombre, '-', datos['puntaje_total'], 'puntos')
 
-    return jugadores
+
+    #y por ultimo, imprimimos la tabla final con los datos de cada jugador
+
+
+    print('\nTabla final:\n')
+
+    tabla = []
+
+    for nombre, datos in jugadores.items():
+        promedio = datos['puntaje_total'] / len(rounds)
+        tabla.append({
+            'nombre': nombre,
+            'puntaje total': datos['puntaje_total'],
+            'rondas ganadas' : datos['rondas_ganadas'],
+            'mejor ronda' : datos['mejor_ronda'],
+            'promedio' : round(promedio, 1)
+
+        })
+
+    #por comodidad, ordenamos la tabla por orden descendente
+
+    tabla.sort(key=lambda x: x['puntaje total'], reverse=True)
+
+    print('Cocinero  |  Puntaje  | Rondas Ganadas  | Mejor Ronda  | Puntaje Promedio')
+    print('-' * 75)
+    for r in tabla:
+        print(f'{r['nombre']}   |   {r['puntaje total']}    |   {r['rondas ganadas']}   |   {r['mejor ronda']}   |   {r['promedio']}')
+    print('-' * 75)
