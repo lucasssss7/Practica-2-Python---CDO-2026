@@ -31,6 +31,6 @@ Para ejecutar el proyecto se necesita:
 
 # Autor
 
-Lucas Galarza
-Legajo: 018788/0
-mail de contacto: lucas.galarza187880@alumnos.info.unlp.edu.ar
+* Lucas Galarza
+* Legajo: 018788/0
+* mail de contacto: lucas.galarza187880@alumnos.info.unlp.edu.ar
